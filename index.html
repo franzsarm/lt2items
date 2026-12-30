@@ -348,7 +348,7 @@
       </div>
     </div>
     <div class="toolbar">
-      <input id="search" type="search" class="search-input" placeholder="Search by first letter (e.g. f, pi, w)..." autocomplete="off" aria-label="Search items by first letter">
+      <input id="search" type="search" class="search-input" placeholder="Search by first letter or year (e.g. f, pi, 2026)..." autocomplete="off" aria-label="Search items by first letter or release year">
       <button id="clear-search" type="button" class="btn-ghost">Reset Filter</button>
     </div>
     <nav id="cat-tabs" class="cat-tabs" role="tablist" aria-label="Categories"></nav>
@@ -399,6 +399,7 @@
       const TABS = ['All', ...TAG_ORDER];
 
       // Paste image URLs or paths into looseImg / boxedImg / giftImg per item.
+      // Add year: 2026 (or 2025, 2024, etc.) to enable fast year search.
       const RAW_ITEMS = [
         // Axes
         { id: 'fire-axe', name: 'Fire Axe', tag: 'Axes', loose: 30000, boxed: 35000, gift: 150000, giftName: 'Fiery Gift of Lumber', looseImg: '', boxedImg: '', giftImg: '' },
@@ -412,7 +413,7 @@
         { id: 'spearmint-axe', name: 'Spearmint Axe', tag: 'Axes', loose: 23000, boxed: 35000, gift: 150000, giftName: 'Green Gift of Good Golly Goodness', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'refined-axe', name: 'Refined Axe', tag: 'Axes', loose: 47000, boxed: 70000, gift: 300000, giftName: 'Hasty Gift of Refined Refinement', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'inverse-axe', name: 'Inverse Axe', tag: 'Axes', loose: 37000, boxed: 55000, gift: 150000, giftName: 'Antithetical Gift of Opposites', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'alpha-axe-of-testing', name: 'Alpha Axe of Testing', tag: 'Axes', loose: 25000, boxed: 150000, gift: 0, giftName: 'Fragile Gift of Anticipation', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'alpha-axe-of-testing', name: 'Alpha Axe of Testing', tag: 'Axes', year: 2026, loose: 25000, boxed: 150000, gift: 0, giftName: 'Fragile Gift of Anticipation', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'beta-axe-of-bosses', name: 'Beta Axe of Bosses', tag: 'Axes', loose: 25000, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'rukiry-axe', name: 'Rukiry Axe', tag: 'Axes', loose: 15000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'end-times-axe', name: 'End Times Axe', tag: 'Axes', loose: 30000, boxed: 200000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
@@ -424,8 +425,8 @@
         { id: 'pie-axe', name: 'Pie Axe', tag: 'Axes', loose: 30000, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'bluesteel-axe', name: 'Bluesteel Axe', tag: 'Axes', loose: 25000, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pig-axe', name: 'Pig Axe', tag: 'Axes', loose: 25000, boxed: 200000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glorb-axe', name: 'Glorb Axe', tag: 'Axes', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'haunted-hatchet', name: 'Haunted Hatchet', tag: 'Axes', loose: 60000, boxed: 250000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glorb-axe', name: 'Glorb Axe', tag: 'Axes', year: 2026, loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'haunted-hatchet', name: 'Haunted Hatchet', tag: 'Axes', year: 2026, loose: 60000, boxed: 250000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Balls
         { id: 'ball-of-red', name: 'Ball of Red', tag: 'Balls', loose: 0, boxed: 50000, gift: 100000, giftName: 'Happy Red Gift of Fun', looseImg: '', boxedImg: '', giftImg: '' },
@@ -439,7 +440,7 @@
         { id: 'ball-of-lime', name: 'Ball of Lime', tag: 'Balls', loose: 0, boxed: 50000, gift: 100000, giftName: 'Delightful Lime Present of Excellent Endeavorance', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'ball-of-pink', name: 'Ball of Pink', tag: 'Balls', loose: 0, boxed: 50000, gift: 120000, giftName: 'Delicious Pink Present of Bubbly Fun', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'ball-of-rainbow', name: 'Ball of Rainbow', tag: 'Balls', loose: 0, boxed: 50000, gift: 110000, giftName: 'Prismatic Present of Whimsy and Wonder', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'Ball-of-pearl', name: 'Ball of Pearl', tag: 'Balls', loose: 0, boxed: 65000, gift: 150000, giftName: 'Gift of Pearlescence', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'Ball-of-pearl', name: 'Ball of Pearl', tag: 'Balls', year: 2026, loose: 0, boxed: 65000, gift: 150000, giftName: 'Gift of Pearlescence', looseImg: '', boxedImg: '', giftImg: '' },
 
         // Books
         { id: 'hatchet-by-captain-hoove', name: 'Hatchet by Captain Hoove', tag: 'Books', loose: 0, boxed: 0, gift: 100000, giftName: 'Gift of Tremendously Important Knowledge', looseImg: '', boxedImg: '', giftImg: '' },
@@ -448,7 +449,7 @@
         { id: 'lt2-for-dummies', name: 'LT2 for Dummies', tag: 'Books', loose: 0, boxed: 0, gift: 100000, giftName: 'Gift of Important Game Knowledge', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'frankensign-by-captain-hoove', name: 'Frankensign by Captain Hoove', tag: 'Books', loose: 0, boxed: 0, gift: 100000, giftName: 'Gift of Spooky Knowledge', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'the-thing-in-yellow-by-miguel', name: 'The Thing in Yellow by Miguel', tag: 'Books', loose: 0, boxed: 0, gift: 100000, giftName: 'Gift of Forbidden Knowledge', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'gift-of-obsessive-knowledge', name: 'Gift of Obsessive Knowledge', tag: 'Books', loose: 0, boxed: 0, gift: 0, giftName: 'Gift of Obsessive Knowledge', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'gift-of-obsessive-knowledge', name: 'Gift of Obsessive Knowledge', tag: 'Books', year: 2026, loose: 0, boxed: 0, gift: 0, giftName: 'Gift of Obsessive Knowledge', looseImg: '', boxedImg: '', giftImg: '' },
 
         // Candy
         { id: 'bag-of-candy', name: 'Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
@@ -458,13 +459,13 @@
         { id: 'golden-bag-of-candy', name: 'Golden Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'crimson-bag-of-candy', name: 'Crimson Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'plain-bag-of-candy', name: 'Plain Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'burnt-bag-of-candy', name: 'Burnt Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'burnt-bag-of-candy', name: 'Burnt Bag of Candy', tag: 'Candy', year: 2026, lloose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'unlabelled-pink-candy-bar', name: 'Unlabelled Pink Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'unlabeled-cyan-candy-bar', name: 'Unlabeled Cyan Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'unlabeled-gold-candy-bar', name: 'Unlabeled Gold Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'unlabeled-crimson-candy-bar', name: 'Unlabeled Crimson Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'unlabeled-white-candy-bar', name: 'Unlabeled White Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabeled-black-candy-bar', name: 'Unlabeled Black Candy Bar', tag: 'Candy', loose: 5000000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabeled-black-candy-bar', name: 'Unlabeled Black Candy Bar', tag: 'Candy', year: 2026, loose: 5000000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Candy Cane
         { id: 'just-a-candy-cane', name: 'Red Candy Cane', tag: 'CandyCane', loose: 0, boxed: 0, gift: 70000, giftName: 'Gift with Candy Cane Stripes', looseImg: '', boxedImg: '', giftImg: '' },
@@ -493,8 +494,8 @@
         { id: 'bag-of-croissant', name: 'Bag Of Croissant', tag: 'Foods', loose: 0, boxed: 85000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'black-bone-turkey', name: 'Black Bone Turkey', tag: 'Foods', loose: 0, boxed: 110000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pecan-pie', name: 'Pecan Pie', tag: 'Foods', loose: 0, boxed: 70000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'yellow-bone-turkey', name: 'Yellow Bone Turkey', tag: 'Foods', loose: 0, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'blueberry-pie', name: 'Blueberry Pie', tag: 'Foods', loose: 0, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'yellow-bone-turkey', name: 'Yellow Bone Turkey', tag: 'Foods', year: 2026, loose: 0, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'blueberry-pie', name: 'Blueberry Pie', tag: 'Foods', year: 2026, loose: 0, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Fine Arts
         { id: '06-in-full-context', name: 'Modern Painting', tag: 'FineArts', loose: 0, boxed: 0, gift: 400000, giftName: 'Modern Gift', looseImg: '', boxedImg: '', giftImg: '' },
@@ -504,10 +505,10 @@
         { id: 'rare-pixelated-painting', name: 'Rare Pixelated Painting', tag: 'FineArts', loose: 0, boxed: 0, gift: 300000, giftName: 'Gift of Pixelation (Rare)', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'self-portrait', name: 'Self Portrait', tag: 'FineArts', loose: 0, boxed: 0, gift: 500000, giftName: 'Gift of Individualism', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'bell', name: 'Bell', tag: 'FineArts', loose: 0, boxed: 0, gift: 500000, giftName: 'Shiny Gift of Sweet Sounds', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glass-statue', name: 'GlassStatue', tag: 'FineArts', loose: 0, boxed: 0, gift: 350000, giftName: 'Green Gift of Infinite Ideas', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glorb-painting', name: 'Glorb Painting', tag: 'FineArts', loose: 0, boxed: 0, gift: 150000, giftName: 'Gift of Victorious Overcomings', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glass-statue', name: 'GlassStatue', tag: 'FineArts', year: 2026, loose: 0, boxed: 0, gift: 350000, giftName: 'Green Gift of Infinite Ideas', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glorb-painting', name: 'Glorb Painting', tag: 'FineArts', year: 2026, loose: 0, boxed: 0, gift: 150000, giftName: 'Gift of Victorious Overcomings', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'bold-and-brash', name: 'Bold and Brash', tag: 'FineArts', loose: 0, boxed: 400000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'gloomy-seascape-at-dusk', name: 'Gloomy Painting', tag: 'FineArts', loose: 0, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'gloomy-seascape-at-dusk', name: 'Gloomy Painting', tag: 'FineArts', year: 2026, loose: 0, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pineapple', name: 'Pineapple', tag: 'FineArts', loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'cornucopia', name: 'Cornucopia', tag: 'FineArts', loose: 0, boxed: 350000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
 
@@ -519,10 +520,10 @@
         { id: 'dice', name: 'Dice', tag: 'Games', loose: 0, boxed: 0, gift: 125000, giftName: 'Silly Gift of Six Sides', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'd10', name: 'D10', tag: 'Games', loose: 0, boxed: 0, gift: 125000, giftName: 'Trivial Gift of Ten Tangents', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'd20', name: 'D20', tag: 'Games', loose: 0, boxed: 0, gift: 125000, giftName: 'Grand Gift of Twenty Facets', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'd12', name: ' D12', tag: 'Games', loose: 0, boxed: 0, gift: 150000, giftName: 'Pentagonal Present of Perfect Precision', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'golden-d10', name: 'Gold D10', tag: 'Games', loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'd12', name: ' D12', tag: 'Games', year: 2026, loose: 0, boxed: 0, gift: 150000, giftName: 'Pentagonal Present of Perfect Precision', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'golden-d10', name: 'Gold D10', tag: 'Games', year: 2026, loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'golden-d20', name: 'Gold D20', tag: 'Games', loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'golden-d12', name: 'Gold D12', tag: 'Games', loose: 20000000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'golden-d12', name: 'Gold D12', tag: 'Games', year: 2026, loose: 20000000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Home
         { id: 'lump-of-coal', name: 'Lump of Coal', tag: 'Home', loose: 0, boxed: 0, gift: 80000, giftName: 'Poorly Wrapped Gift from Bob', looseImg: '', boxedImg: '', giftImg: '' },
@@ -551,7 +552,7 @@
         { id: 'gloomy-pumpkin', name: 'Gloomy Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'ordinary-pumpkin', name: 'Ordinary Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'jack-o-melon', name: "Jack-O'-Melon", tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'carved-pumpkin', name: 'Carved Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'carved-pumpkin', name: 'Carved Pumpkin', tag: 'Pumpkin', year: 2026, loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Wobble
         { id: 'yellow-wobble', name: 'Yellow Wobble', tag: 'Wobble', loose: 0, boxed: 0, gift: 125000, giftName: 'Wobbly Gift of Uncertainty', looseImg: '', boxedImg: '', giftImg: '' },
@@ -565,7 +566,7 @@
         { id: 'blue-wobble', name: 'Blue Wobble', tag: 'Wobble', loose: 0, boxed: 0, gift: 125000, giftName: 'Wobbly Gift of Shock and Awe', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'gray-wobble', name: 'Gray Wobble', tag: 'Wobble', loose: 0, boxed: 0, gift: 125000, giftName: 'Wobbly Gift Of Doom and Despair', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'ice-wobble', name: 'Ice Wobble', tag: 'Wobble', loose: 0, boxed: 0, gift: 125000, giftName: 'Wobbly Gift of Snow and Ice', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'wood-wobble', name: 'Wood Wobble', tag: 'Wobble', loose: 0, boxed: 0, gift: 0, giftName: 'Wobbly Gift of Wow and Wonder', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'wood-wobble', name: 'Wood Wobble', tag: 'Wobble', year: 2026, loose: 0, boxed: 0, gift: 0, giftName: 'Wobbly Gift of Wow and Wonder', looseImg: '', boxedImg: '', giftImg: '' },
 
         // Vehicles
         { id: 'sleigh', name: 'Sleigh', tag: 'Vehicles', loose: 0, boxed: 0, gift: 250000, giftName: 'Jingly Gift of Jingles', looseImg: '', boxedImg: '', giftImg: '' },
@@ -573,12 +574,12 @@
         { id: 'snowmobile', name: 'Snowmobile', tag: 'Vehicles', loose: 100000, boxed: 250000, gift: 500000, giftName: 'Gift of Snow', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'atv', name: 'ATV', tag: 'Vehicles', loose: 150000, boxed: 300000, gift: 650000, giftName: 'Rugged Gift', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'car-seat', name: 'Car Seat', tag: 'Vehicles', loose: 50000, boxed: 100000, gift: 300000, giftName: 'Gift of Comfort', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'bike', name: 'Bike', tag: 'Vehicles', loose: 50000, boxed: 200000, gift: 500000, giftName: 'Dangerous Gift', looseImg: 'image/bike.webp', boxedImg: 'image/boxedbike.webp', giftImg: 'image/giftbike.webp' },
+        { id: 'bike', name: 'Bike', tag: 'Vehicles', year: 2026, loose: 50000, boxed: 200000, gift: 500000, giftName: 'Dangerous Gift', looseImg: 'image/bike.webp', boxedImg: 'image/boxedbike.webp', giftImg: 'image/giftbike.webp' },
 
         // Pink Vehicles
         { id: 'pink-snowmobile', name: 'Pink Snowmobile', tag: 'PinkVehicles', loose: 600000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pink-atv', name: 'Pink atv', tag: 'PinkVehicles', loose: 500000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-bike', name: 'Pink Bike', tag: 'PinkVehicles', loose: 400000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-bike', name: 'Pink Bike', tag: 'PinkVehicles', year: 2026, loose: 400000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pink-truck', name: 'Pink Truck', tag: 'PinkVehicles', loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pink-utility', name: 'Pink Utility', tag: 'PinkVehicles', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pink-utility-xl', name: 'Pink UtilityXL', tag: 'PinkVehicles', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
@@ -591,11 +592,11 @@
         { id: 'scoobis', name: 'Scoobis', tag: 'Misc', loose: 200000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'void-entity', name: 'Void Entity', tag: 'Misc', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'egg', name: 'Egg', tag: 'Misc', loose: 70000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'purple-bag', name: 'Purple Bag', tag: 'Misc', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glorb', name: 'Glorb', tag: 'Misc', loose: 30000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'deluxe-can-of-worms', name: 'Deluxe Can of Worms', tag: 'Misc', loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'boutique-bag-of-sand', name: 'Boutique Bag of Sand', tag: 'Misc', loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'fancy-lightbulb', name: 'Fancy Lightbulb', tag: 'Misc', loose: 0, boxed: 0, gift: 2000000, looseImg: '', boxedImg: '', giftImg: '' }
+        { id: 'purple-bag', name: 'Purple Bag', tag: 'Misc', year: 2026, loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glorb', name: 'Glorb', tag: 'Misc', year: 2026, loose: 30000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'deluxe-can-of-worms', name: 'Deluxe Can of Worms', tag: 'Misc', year: 2026, loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'boutique-bag-of-sand', name: 'Boutique Bag of Sand', tag: 'Misc', year: 2026, loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'fancy-lightbulb', name: 'Fancy Lightbulb', tag: 'Misc', year: 2026, loose: 0, boxed: 0, gift: 2000000, looseImg: '', boxedImg: '', giftImg: '' }
       ];
 
       const ITEMS = RAW_ITEMS
@@ -649,9 +650,12 @@
         return String(n);
       };
 
-      const matchesFirstLetter = (item, q) => {
+      const matchesQuery = (item, q) => {
         if (!q) return true;
         const needle = q.toLowerCase();
+        if (/^\d{4}$/.test(needle)) {
+          return String(item.year || '') === needle;
+        }
         return (
           item.name.toLowerCase().startsWith(needle) ||
           (item.giftName && item.giftName.toLowerCase().startsWith(needle))
@@ -776,7 +780,7 @@
         const filtered = ITEMS.filter(item => {
           if (category !== 'All' && item.tag !== category) return false;
           if (!matchesFilter(item)) return false;
-          return matchesFirstLetter(item, query);
+          return matchesQuery(item, query);
         });
         if (!filtered.length) {
           listEl.innerHTML = `<div class="empty-state">No items match${query ? ` "${query}"` : ''}.</div>`;
