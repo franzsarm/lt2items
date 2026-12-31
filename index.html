@@ -9,11 +9,13 @@
       --bg: #0a0a0a;
       --panel: #171717;
       --border: #262626;
-      --border-soft: #171717;
+      --border-soft: #1f1f1f;
       --text: #f5f5f5;
       --muted: #737373;
       --sub: #a3a3a3;
       --accent: #34d399;
+      --boxed: #38bdf8;
+      --gift: #f472b6;
       --thumb-bg: #3b4048;
       --thumb-spot: #68707d;
     }
@@ -30,32 +32,25 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }
-    .wrap { max-width: 48rem; margin: 0 auto; padding: 1rem 0.75rem 9rem; }
+    .wrap { max-width: 52rem; margin: 0 auto; padding: 1rem 0.75rem 9rem; }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
       padding-bottom: 0.75rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.625rem;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
+    .topbar-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h1 { margin: 0; font-size: 1rem; font-weight: 600; }
-    .controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-      flex-wrap: wrap;
-    }
     .filter-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.625rem;
       flex-wrap: wrap;
     }
     .filter-label {
@@ -64,6 +59,13 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
     }
     .search-input {
       flex: 1;
@@ -137,21 +139,17 @@
       border-radius: 0.25rem;
     }
     .btn-ghost:active { background: #262626; color: var(--text); border-color: #525252; }
-    .grid-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr) auto minmax(0, 0.75fr);
-      gap: 0.5rem;
-      align-items: center;
-      padding: 0 0.5rem;
-    }
     .col-hdr {
       position: sticky;
       top: 0;
       z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 4.75rem);
+      gap: 0.625rem;
+      align-items: center;
       background: rgba(10, 10, 10, 0.96);
       backdrop-filter: blur(6px);
-      padding-top: 0.55rem;
-      padding-bottom: 0.55rem;
+      padding: 0.55rem 0.5rem;
       border-bottom: 1px solid var(--border);
       font-size: 0.6875rem;
       font-weight: 600;
@@ -159,11 +157,7 @@
       letter-spacing: 0.06em;
       color: var(--muted);
     }
-    .col-hdr .price-hdr.loose { color: #34d399; }
-    .col-hdr .price-hdr.boxed { color: #38bdf8; }
-    .col-hdr .price-hdr.gift { color: #f472b6; }
     .r { text-align: right; }
-    .c { text-align: center; }
     .sec-hdr {
       padding: 1rem 0.5rem 0.25rem;
       font-size: 0.625rem;
@@ -187,30 +181,30 @@
     .tag-PinkVehicles { color: #f9a8d4; }
     .tag-Misc { color: #cbd5e1; }
     .item-row {
-      min-height: 3.75rem;
-      padding-top: 0.45rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .item-row:hover, .item-row.hovered { background: rgba(38, 38, 38, 0.65); }
-    .item-name {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 4.75rem);
+      gap: 0.5rem 0.625rem;
       align-items: center;
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      border-radius: 0.25rem;
+    }
+    .item-row:hover, .item-row.hovered { background: rgba(38, 38, 38, 0.55); }
+    .item-main {
+      display: flex;
+      align-items: flex-start;
       gap: 0.625rem;
       min-width: 0;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #e5e5e5;
     }
     .thumb {
-      width: 2.25rem;
-      height: 2.25rem;
+      width: 2.5rem;
+      height: 2.5rem;
       flex: none;
-      border-radius: 0.25rem;
+      margin-top: 0.1rem;
+      border-radius: 0.3rem;
       background:
         radial-gradient(circle at 50% 45%, var(--thumb-spot) 0%, var(--thumb-bg) 78%),
         repeating-conic-gradient(rgba(255,255,255,0.06) 0% 25%, rgba(0,0,0,0.16) 0% 50%) 0 0 / 0.5rem 0.5rem;
-      background-blend-mode: normal;
       border: 1px solid #52525b;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       overflow: hidden;
@@ -228,12 +222,60 @@
       display: block;
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
     }
-    .price { color: var(--accent); font-size: 0.8125rem; }
-    .price.na { color: var(--muted); }
-    .qty-box { display: flex; align-items: center; gap: 0.375rem; }
+    .item-info { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .item-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #f5f5f5;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .loose-price-note {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+    .form-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .form-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--sub);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .form-pill .pill-price { color: var(--accent); opacity: 1; }
+    .form-pill .pill-price.is-na { color: var(--muted); }
+    .form-pill .pill-qty {
+      padding: 0 0.25rem;
+      border-radius: 0.2rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 0.625rem;
+    }
+    .form-pill.loose.active { border-color: var(--accent); background: rgba(52, 211, 153, 0.14); color: var(--accent); }
+    .form-pill.boxed.active { border-color: var(--boxed); background: rgba(56, 189, 248, 0.14); color: var(--boxed); }
+    .form-pill.gift.active { border-color: var(--gift); background: rgba(244, 114, 182, 0.14); color: var(--gift); }
+    .form-pill.na,
+    .form-pill:disabled {
+      color: var(--muted);
+      border-style: dashed;
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .qty-box { display: flex; align-items: center; gap: 0.3rem; }
     .qty-btn {
-      width: 2.4rem;
-      height: 2.4rem;
+      width: 2.25rem;
+      height: 2.25rem;
       display: grid;
       place-items: center;
       font-size: 1.125rem;
@@ -244,9 +286,10 @@
       user-select: none;
     }
     .qty-btn:active { background: #262626; }
+    .qty-btn:disabled, .qty-input:disabled { opacity: 0.4; cursor: not-allowed; }
     .qty-input {
-      width: 3rem;
-      height: 2.4rem;
+      width: 2.85rem;
+      height: 2.25rem;
       text-align: center;
       font-size: 0.875rem;
       color: var(--text);
@@ -258,8 +301,10 @@
     .qty-input::-webkit-inner-spin-button,
     .qty-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     .qty-input:focus { outline: none; border-color: #737373; background: #262626; }
+    .sub-col { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
     .sub { font-size: 0.8125rem; color: #525252; }
-    .sub.active { color: var(--text); font-weight: 500; }
+    .sub.active { color: var(--accent); font-weight: 600; }
+    .sub-form { font-size: 0.625rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .empty-state {
       padding: 2rem 0.5rem;
       text-align: center;
@@ -274,7 +319,7 @@
       border-top: 1px solid var(--border);
       backdrop-filter: blur(8px);
     }
-    .bar-inner { max-width: 48rem; margin: 0 auto; padding: 0.625rem 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .bar-inner { max-width: 52rem; margin: 0 auto; padding: 0.625rem 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .preview {
       margin: 0;
       padding: 0.625rem;
@@ -329,11 +374,15 @@
       border-radius: 0.25rem;
     }
     .hidden { display: none !important; }
+    @media (max-width: 560px) {
+      .col-hdr, .item-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .col-hdr .hdr-sub, .sub-col { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+    }
     @media (min-width: 640px) {
       .wrap, .bar-inner { padding-left: 1rem; padding-right: 1rem; }
-      .qty-btn, .qty-input { height: 2.65rem; }
-      .qty-btn { width: 2.65rem; }
-      .qty-input { width: 3.2rem; }
+      .qty-btn, .qty-input { height: 2.45rem; }
+      .qty-btn { width: 2.45rem; }
+      .qty-input { width: 3.1rem; }
     }
   </style>
 </head>
@@ -341,11 +390,12 @@
   <div id="main" class="wrap">
     <header class="topbar">
       <h1>Lt2 Items Pricing</h1>
-      <div class="controls">
-        <div class="seg" role="group" aria-label="Item condition">
-          <button id="mode-loose" type="button" class="active" aria-pressed="true">Loose</button>
+      <div class="topbar-controls">
+        <span class="filter-label">Form</span>
+        <div class="seg" role="group" aria-label="Select all items form">
+          <button id="mode-gift" type="button" class="active" aria-pressed="true">Gift</button>
           <button id="mode-boxed" type="button" aria-pressed="false">Boxed</button>
-          <button id="mode-gift" type="button" aria-pressed="false">Gift</button>
+          <button id="mode-loose" type="button" aria-pressed="false">Loose</button>
         </div>
         <button id="clear-top" type="button" class="btn-ghost">Clear Qty</button>
       </div>
@@ -360,15 +410,14 @@
       </div>
     </div>
     <div class="toolbar">
-      <input id="search" type="search" class="search-input" placeholder="Search Bar" autocomplete="off" aria-label="Search items by first letter or release year">
+      <input id="search" type="search" class="search-input" placeholder="Search name, gift name, or year..." autocomplete="off" aria-label="Search items by name or release year">
       <button id="clear-search" type="button" class="btn-ghost">Reset Filter</button>
     </div>
     <nav id="cat-tabs" class="cat-tabs" role="tablist" aria-label="Categories"></nav>
-    <div class="grid-row col-hdr">
-      <div>Item</div>
-      <div id="price-hdr" class="r price-hdr loose">Loose Price</div>
-      <div class="c">Qty</div>
-      <div class="r">Subtotal</div>
+    <div class="col-hdr">
+      <div>Item &amp; Forms</div>
+      <div>Qty</div>
+      <div class="r hdr-sub">Subtotal</div>
     </div>
     <div id="list"></div>
   </div>
@@ -387,6 +436,9 @@
 
   <script>
     (() => {
+      const FORMS = ['loose', 'boxed', 'gift'];
+      const DISPLAY_FORMS = ['gift', 'boxed', 'loose'];
+      const FORM_LABELS = { loose: 'Loose', boxed: 'Boxed', gift: 'Gift' };
       const TAG_ORDER = [
         'Axes', 'Balls', 'Books', 'Candy', 'CandyCane', 'Foods',
         'FineArts', 'Games', 'Home', 'Pumpkin', 'Wobble',
@@ -410,8 +462,10 @@
       };
       const TABS = ['All', ...TAG_ORDER];
 
-      // Paste image URLs or paths into looseImg / boxedImg / giftImg per item.
-      // Add year: 2026 (or 2025, 2024, etc.) to enable fast year search.
+      // Pricing convention:
+      //   null or 'n/a' -> unobtainable (shows "N/A", disabled)
+      //   0             -> obtainable, no price set (shows "0")
+      //   number > 0    -> priced
       const RAW_ITEMS = [
         // Axes
         { id: 'fire-axe', name: 'Fire Axe', tag: 'Axes', loose: 30000, boxed: 35000, gift: 150000, giftName: 'Fiery Gift of Lumber', looseImg: '', boxedImg: '', giftImg: '' },
@@ -425,21 +479,21 @@
         { id: 'spearmint-axe', name: 'Spearmint Axe', tag: 'Axes', loose: 23000, boxed: 35000, gift: 150000, giftName: 'Green Gift of Good Golly Goodness', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'refined-axe', name: 'Refined Axe', tag: 'Axes', loose: 47000, boxed: 70000, gift: 300000, giftName: 'Hasty Gift of Refined Refinement', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'inverse-axe', name: 'Inverse Axe', tag: 'Axes', loose: 37000, boxed: 55000, gift: 150000, giftName: 'Antithetical Gift of Opposites', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'alpha-axe-of-testing', name: 'Alpha Axe of Testing', tag: 'Axes', loose: 25000, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'beta-axe-of-bosses', name: 'Beta Axe of Bosses', tag: 'Axes', loose: 25000, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'rukiry-axe', name: 'Rukiry Axe', tag: 'Axes', loose: 15000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'end-times-axe', name: 'End Times Axe', tag: 'Axes', loose: 30000, boxed: 200000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'beesaxe', name: 'Beesaxe', tag: 'Axes', loose: 40000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'amber-axe', name: 'Amber Axe', tag: 'Axes', loose: 30000, boxed: 60000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'the-many-axe', name: 'The Many Axe', tag: 'Axes', loose: 45000, boxed: 200000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'bird-axe', name: 'Bird Axe', tag: 'Axes', loose: 25000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'candy-corn-axe', name: 'Candy Corn Axe', tag: 'Axes', loose: 25000, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pie-axe', name: 'Pie Axe', tag: 'Axes', loose: 30000, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'bluesteel-axe', name: 'Bluesteel Axe', tag: 'Axes', loose: 25000, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pig-axe', name: 'Pig Axe', tag: 'Axes', loose: 25000, boxed: 200000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glorb-axe', name: 'Glorb Axe', tag: 'Axes', year: 2026, loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'haunted-hatchet', name: 'Haunted Hatchet', tag: 'Axes', year: 2026, loose: 60000, boxed: 250000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glass-axe', name: 'Glass Axe', tag: 'Axes', year: 2026 , loose: 25000, boxed: 150000, gift: 0, giftName: 'Fragile Gift of Anticipation', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'alpha-axe-of-testing', name: 'Alpha Axe of Testing', tag: 'Axes', loose: 25000, boxed: 150000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'beta-axe-of-bosses', name: 'Beta Axe of Bosses', tag: 'Axes', loose: 25000, boxed: 150000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'rukiry-axe', name: 'Rukiry Axe', tag: 'Axes', loose: 15000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'end-times-axe', name: 'End Times Axe', tag: 'Axes', loose: 30000, boxed: 200000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'beesaxe', name: 'Beesaxe', tag: 'Axes', loose: 40000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'amber-axe', name: 'Amber Axe', tag: 'Axes', loose: 30000, boxed: 60000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'the-many-axe', name: 'The Many Axe', tag: 'Axes', loose: 45000, boxed: 200000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'bird-axe', name: 'Bird Axe', tag: 'Axes', loose: 25000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'candy-corn-axe', name: 'Candy Corn Axe', tag: 'Axes', loose: 25000, boxed: 150000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pie-axe', name: 'Pie Axe', tag: 'Axes', loose: 30000, boxed: 150000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'bluesteel-axe', name: 'Bluesteel Axe', tag: 'Axes', loose: 25000, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pig-axe', name: 'Pig Axe', tag: 'Axes', loose: 25000, boxed: 200000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glorb-axe', name: 'Glorb Axe', tag: 'Axes', year: 2026, loose: 100000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'haunted-hatchet', name: 'Haunted Hatchet', tag: 'Axes', year: 2026, loose: 60000, boxed: 250000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glass-axe', name: 'Glass Axe', tag: 'Axes', year: 2026, loose: 25000, boxed: 150000, gift: 0, giftName: 'Fragile Gift of Anticipation', looseImg: '', boxedImg: '', giftImg: '' },
 
         // Balls
         { id: 'ball-of-red', name: 'Ball of Red', tag: 'Balls', loose: 0, boxed: 50000, gift: 100000, giftName: 'Happy Red Gift of Fun', looseImg: '', boxedImg: '', giftImg: '' },
@@ -465,20 +519,20 @@
         { id: 'gift-of-obsessive-knowledge', name: 'Gift of Obsessive Knowledge', tag: 'Books', year: 2026, loose: 0, boxed: 0, gift: 0, giftName: 'Gift of Obsessive Knowledge', looseImg: 'image/oddbook.webp', boxedImg: 'image/boxedoddbook.webp', giftImg: 'image/giftoddbook.webp' },
 
         // Candy
-        { id: 'bag-of-candy', name: 'Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'purple-bag-of-candy', name: 'Purple Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'green-bag-of-candy', name: 'Green Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'blue-bag-of-candy', name: 'Blue Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'golden-bag-of-candy', name: 'Golden Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'crimson-bag-of-candy', name: 'Crimson Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'plain-bag-of-candy', name: 'Plain Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'burnt-bag-of-candy', name: 'Burnt Bag of Candy', tag: 'Candy', year: 2026, loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabelled-pink-candy-bar', name: 'Unlabelled Pink Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabeled-cyan-candy-bar', name: 'Unlabeled Cyan Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabeled-gold-candy-bar', name: 'Unlabeled Gold Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabeled-crimson-candy-bar', name: 'Unlabeled Crimson Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabeled-white-candy-bar', name: 'Unlabeled White Candy Bar', tag: 'Candy', loose: 225000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'unlabeled-black-candy-bar', name: 'Unlabeled Black Candy Bar', tag: 'Candy', year: 2026, loose: 5000000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'bag-of-candy', name: 'Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: 100000, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'purple-bag-of-candy', name: 'Purple Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'green-bag-of-candy', name: 'Green Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'blue-bag-of-candy', name: 'Blue Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'golden-bag-of-candy', name: 'Golden Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'crimson-bag-of-candy', name: 'Crimson Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'plain-bag-of-candy', name: 'Plain Bag of Candy', tag: 'Candy', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'burnt-bag-of-candy', name: 'Burnt Bag of Candy', tag: 'Candy', year: 2026, loose: 0, boxed: 85000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabelled-pink-candy-bar', name: 'Unlabelled Pink Candy Bar', tag: 'Candy', loose: 225000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabeled-cyan-candy-bar', name: 'Unlabeled Cyan Candy Bar', tag: 'Candy', loose: 225000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabeled-gold-candy-bar', name: 'Unlabeled Gold Candy Bar', tag: 'Candy', loose: 225000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabeled-crimson-candy-bar', name: 'Unlabeled Crimson Candy Bar', tag: 'Candy', loose: 225000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabeled-white-candy-bar', name: 'Unlabeled White Candy Bar', tag: 'Candy', loose: 225000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'unlabeled-black-candy-bar', name: 'Unlabeled Black Candy Bar', tag: 'Candy', year: 2026, loose: 5000000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Candy Cane
         { id: 'just-a-candy-cane', name: 'Red Candy Cane', tag: 'CandyCane', loose: 0, boxed: 0, gift: 70000, giftName: 'Gift with Candy Cane Stripes', looseImg: '', boxedImg: '', giftImg: '' },
@@ -487,28 +541,28 @@
 
         // Foods
         { id: 'ham', name: 'Ham', tag: 'Foods', loose: 0, boxed: 0, gift: 120000, giftName: 'Gift of Plump Appetites', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'turkey', name: 'Turkey', tag: 'Foods', loose: 0, boxed: 110000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'blue-bone-turkey', name: 'Blue Bone Turkey', tag: 'Foods', loose: 0, boxed: 90000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'green-bone-turkey', name: 'Green Bone Turkey', tag: 'Foods', loose: 0, boxed: 120000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'can-of-cranberry-sauce', name: 'Can of Cranberry Sauce', tag: 'Foods', loose: 0, boxed: 135000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-bone-turkey', name: 'Pink Bone Turkey', tag: 'Foods', loose: 0, boxed: 115000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'turkey-leftovers', name: 'Turkey Leftovers', tag: 'Foods', loose: 0, boxed: 110000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'spicy-turkey', name: 'Spicy Turkey', tag: 'Foods', loose: 0, boxed: 120000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'big-turkey', name: 'BIG Turkey', tag: 'Foods', loose: 0, boxed: 320000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'sparkle-time-turkey', name: 'Sparkle Time Turkey', tag: 'Foods', loose: 0, boxed: 300000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'can-of-mashed-potatoes', name: 'Can of Mashed Potatoes', tag: 'Foods', loose: 0, boxed: 90000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'apple-pie', name: 'Apple Pie', tag: 'Foods', loose: 0, boxed: 115000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'sack-of-bread', name: 'Sack of Bread', tag: 'Foods', loose: 0, boxed: 70000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'orange-bone-turkey', name: 'Orange Bone Turkey', tag: 'Foods', loose: 0, boxed: 90000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'can-of-stuffing', name: 'Can of Stuffing', tag: 'Foods', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pumpkin-pie', name: 'Pumpkin Pie', tag: 'Foods', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'purple-bone-turkey', name: 'Purple Bone Turkey', tag: 'Foods', loose: 0, boxed: 90000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'cherry-pie', name: 'Cherry Pie', tag: 'Foods', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'bag-of-croissant', name: 'Bag Of Croissant', tag: 'Foods', loose: 0, boxed: 85000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'black-bone-turkey', name: 'Black Bone Turkey', tag: 'Foods', loose: 0, boxed: 110000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pecan-pie', name: 'Pecan Pie', tag: 'Foods', loose: 0, boxed: 70000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'yellow-bone-turkey', name: 'Yellow Bone Turkey', tag: 'Foods', year: 2026, loose: 0, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'blueberry-pie', name: 'Blueberry Pie', tag: 'Foods', year: 2026, loose: 0, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'turkey', name: 'Turkey', tag: 'Foods', loose: 0, boxed: 110000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'blue-bone-turkey', name: 'Blue Bone Turkey', tag: 'Foods', loose: 0, boxed: 90000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'green-bone-turkey', name: 'Green Bone Turkey', tag: 'Foods', loose: 0, boxed: 120000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'can-of-cranberry-sauce', name: 'Can of Cranberry Sauce', tag: 'Foods', loose: 0, boxed: 135000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-bone-turkey', name: 'Pink Bone Turkey', tag: 'Foods', loose: 0, boxed: 115000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'turkey-leftovers', name: 'Turkey Leftovers', tag: 'Foods', loose: 0, boxed: 110000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'spicy-turkey', name: 'Spicy Turkey', tag: 'Foods', loose: 0, boxed: 120000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'big-turkey', name: 'BIG Turkey', tag: 'Foods', loose: 0, boxed: 320000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'sparkle-time-turkey', name: 'Sparkle Time Turkey', tag: 'Foods', loose: 0, boxed: 300000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'can-of-mashed-potatoes', name: 'Can of Mashed Potatoes', tag: 'Foods', loose: 0, boxed: 90000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'apple-pie', name: 'Apple Pie', tag: 'Foods', loose: 0, boxed: 115000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'sack-of-bread', name: 'Sack of Bread', tag: 'Foods', loose: 0, boxed: 70000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'orange-bone-turkey', name: 'Orange Bone Turkey', tag: 'Foods', loose: 0, boxed: 90000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'can-of-stuffing', name: 'Can of Stuffing', tag: 'Foods', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pumpkin-pie', name: 'Pumpkin Pie', tag: 'Foods', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'purple-bone-turkey', name: 'Purple Bone Turkey', tag: 'Foods', loose: 0, boxed: 90000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'cherry-pie', name: 'Cherry Pie', tag: 'Foods', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'bag-of-croissant', name: 'Bag Of Croissant', tag: 'Foods', loose: 0, boxed: 85000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'black-bone-turkey', name: 'Black Bone Turkey', tag: 'Foods', loose: 0, boxed: 110000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pecan-pie', name: 'Pecan Pie', tag: 'Foods', loose: 0, boxed: 70000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'yellow-bone-turkey', name: 'Yellow Bone Turkey', tag: 'Foods', year: 2026, loose: 0, boxed: 0, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'blueberry-pie', name: 'Blueberry Pie', tag: 'Foods', year: 2026, loose: 0, boxed: 0, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Fine Arts
         { id: '06-in-full-context', name: 'Modern Painting', tag: 'FineArts', loose: 0, boxed: 0, gift: 400000, giftName: 'Modern Gift', looseImg: '', boxedImg: '', giftImg: '' },
@@ -516,14 +570,14 @@
         { id: 'block-of-ice', name: 'Block of Ice', tag: 'FineArts', loose: 0, boxed: 0, gift: 150000, giftName: 'Very Cold Gift', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pixelated-painting', name: 'Pixelated Painting', tag: 'FineArts', loose: 0, boxed: 0, gift: 200000, giftName: 'Gift of Pixelation', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'rare-pixelated-painting', name: 'Rare Pixelated Painting', tag: 'FineArts', loose: 0, boxed: 0, gift: 300000, giftName: 'Gift of Pixelation (Rare)', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'self-portrait', name: 'Self Portrait', tag: 'FineArts', loose: 0, boxed: 0, gift: 500000, giftName: 'Gift of Individualism', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'self-portrait', name: 'Self Portrait', tag: 'FineArts', loose: 0, boxed: 250000, gift: 500000, giftName: 'Gift of Individualism', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'bell', name: 'Bell', tag: 'FineArts', loose: 0, boxed: 0, gift: 500000, giftName: 'Shiny Gift of Sweet Sounds', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'glass-statue', name: 'GlassStatue', tag: 'FineArts', year: 2026, loose: 0, boxed: 0, gift: 350000, giftName: 'Green Gift of Infinite Ideas', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'glorb-painting', name: 'Glorb Painting', tag: 'FineArts', year: 2026, loose: 0, boxed: 0, gift: 150000, giftName: 'Gift of Victorious Overcomings', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'bold-and-brash', name: 'Bold and Brash', tag: 'FineArts', loose: 0, boxed: 400000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'gloomy-seascape-at-dusk', name: 'Gloomy Painting', tag: 'FineArts', loose: 0, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pineapple', name: 'Pineapple', tag: 'FineArts', loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'cornucopia', name: 'Cornucopia', tag: 'FineArts', loose: 0, boxed: 350000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'bold-and-brash', name: 'Bold and Brash', tag: 'FineArts', loose: 0, boxed: 400000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'gloomy-seascape-at-dusk', name: 'Gloomy Painting', tag: 'FineArts', loose: 0, boxed: 150000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pineapple', name: 'Pineapple', tag: 'FineArts', loose: 0, boxed: 2000000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'cornucopia', name: 'Cornucopia', tag: 'FineArts', loose: 0, boxed: 350000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Games
         { id: 'bowling-pin', name: 'Bowling Pin', tag: 'Games', loose: 0, boxed: 0, gift: 150000, giftName: 'Tall Gift of Stripes', looseImg: '', boxedImg: '', giftImg: '' },
@@ -533,10 +587,10 @@
         { id: 'dice', name: 'Dice', tag: 'Games', loose: 0, boxed: 0, gift: 125000, giftName: 'Silly Gift of Six Sides', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'd10', name: 'D10', tag: 'Games', loose: 0, boxed: 0, gift: 125000, giftName: 'Trivial Gift of Ten Tangents', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'd20', name: 'D20', tag: 'Games', loose: 0, boxed: 0, gift: 125000, giftName: 'Grand Gift of Twenty Facets', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'd12', name: ' D12', tag: 'Games', year: 2026, loose: 0, boxed: 0, gift: 150000, giftName: 'Pentagonal Present of Perfect Precision', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'golden-d10', name: 'Gold D10', tag: 'Games', loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'golden-d20', name: 'Gold D20', tag: 'Games', loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'golden-d12', name: 'Gold D12', tag: 'Games', year: 2026, loose: 20000000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'd12', name: 'D12', tag: 'Games', year: 2026, loose: 0, boxed: null, gift: 150000, giftName: 'Pentagonal Present of Perfect Precision', looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'golden-d10', name: 'Gold D10', tag: 'Games', loose: 300000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'golden-d20', name: 'Gold D20', tag: 'Games', loose: 300000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'golden-d12', name: 'Gold D12', tag: 'Games', year: 2026, loose: 20000000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Home
         { id: 'lump-of-coal', name: 'Lump of Coal', tag: 'Home', loose: 0, boxed: 0, gift: 80000, giftName: 'Poorly Wrapped Gift from Bob', looseImg: '', boxedImg: '', giftImg: '' },
@@ -554,18 +608,18 @@
         { id: 'malicious-duck', name: 'Malicious Duck', tag: 'Home', loose: 0, boxed: 0, gift: 125000, giftName: 'Malicious Duck Shaped Gift', looseImg: '', boxedImg: '', giftImg: '' },
 
         // Pumpkin
-        { id: 'pumpkin', name: 'Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'dark-pumpkin', name: 'Dark Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'strange-pumpkin', name: 'Strange Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'cursed-pumpkin', name: 'Cursed Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'lumbkin', name: 'Lumbkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'ghostly-pumpkin', name: 'Ghostly Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'rosea-flamma-pumpkin', name: 'Rosea Flamma Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'boreal-pumpkin', name: 'Boreal Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'gloomy-pumpkin', name: 'Gloomy Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'ordinary-pumpkin', name: 'Ordinary Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'jack-o-melon', name: "Jack-O'-Melon", tag: 'Pumpkin', loose: 0, boxed: 80000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'carved-pumpkin', name: 'Carved Pumpkin', tag: 'Pumpkin', year: 2026, loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pumpkin', name: 'Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'dark-pumpkin', name: 'Dark Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'strange-pumpkin', name: 'Strange Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'cursed-pumpkin', name: 'Cursed Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'lumbkin', name: 'Lumbkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'ghostly-pumpkin', name: 'Ghostly Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'rosea-flamma-pumpkin', name: 'Rosea Flamma Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'boreal-pumpkin', name: 'Boreal Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'gloomy-pumpkin', name: 'Gloomy Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'ordinary-pumpkin', name: 'Ordinary Pumpkin', tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'jack-o-melon', name: "Jack-O'-Melon", tag: 'Pumpkin', loose: 0, boxed: 80000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'carved-pumpkin', name: 'Carved Pumpkin', tag: 'Pumpkin', year: 2026, loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
 
         // Wobble
         { id: 'yellow-wobble', name: 'Yellow Wobble', tag: 'Wobble', loose: 0, boxed: 0, gift: 125000, giftName: 'Wobbly Gift of Uncertainty', looseImg: '', boxedImg: '', giftImg: '' },
@@ -590,26 +644,27 @@
         { id: 'bike', name: 'Bike', tag: 'Vehicles', year: 2026, loose: 50000, boxed: 200000, gift: 500000, giftName: 'Dangerous Gift', looseImg: 'image/bike.webp', boxedImg: 'image/boxedbike.webp', giftImg: 'image/giftbike.webp' },
 
         // Pink Vehicles
-        { id: 'pink-snowmobile', name: 'Pink Snowmobile', tag: 'PinkVehicles', loose: 600000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-atv', name: 'Pink atv', tag: 'PinkVehicles', loose: 500000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-bike', name: 'Pink Bike', tag: 'PinkVehicles', year: 2026, loose: 400000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-truck', name: 'Pink Truck', tag: 'PinkVehicles', loose: 300000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-utility', name: 'Pink Utility', tag: 'PinkVehicles', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-utility-xl', name: 'Pink UtilityXL', tag: 'PinkVehicles', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-trailer', name: 'Pink Trailer', tag: 'PinkVehicles', loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'pink-trailer-xl', name: 'Pink TrailerXL', tag: 'PinkVehicles', loose: 200000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-snowmobile', name: 'Pink Snowmobile', tag: 'PinkVehicles', loose: 600000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-atv', name: 'Pink atv', tag: 'PinkVehicles', loose: 500000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-bike', name: 'Pink Bike', tag: 'PinkVehicles', year: 2026, loose: 400000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-truck', name: 'Pink Truck', tag: 'PinkVehicles', loose: 300000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-utility', name: 'Pink Utility', tag: 'PinkVehicles', loose: 100000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-utility-xl', name: 'Pink UtilityXL', tag: 'PinkVehicles', loose: 100000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-trailer', name: 'Pink Trailer', tag: 'PinkVehicles', loose: 100000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'pink-trailer-xl', name: 'Pink TrailerXL', tag: 'PinkVehicles', loose: 200000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+
         // Misc
         { id: 'magenta-lights', name: 'Magenta Lights', tag: 'Misc', loose: 0, boxed: 0, gift: 350000, giftName: 'Twinkly Gift', looseImg: '', boxedImg: '', giftImg: '' },
         { id: 'pink-wire', name: 'Pink Wire', tag: 'Misc', loose: 0, boxed: 0, gift: 1000000, giftName: 'Bright Gift', looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'preserved-enlarged-ostrich-eye', name: 'Preserved Enlarged Ostrich Eye', tag: 'Misc', loose: 0, boxed: 150000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'scoobis', name: 'Scoobis', tag: 'Misc', loose: 200000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'void-entity', name: 'Void Entity', tag: 'Misc', loose: 0, boxed: 100000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'egg', name: 'Egg', tag: 'Misc', loose: 70000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'purple-bag', name: 'Purple Bag', tag: 'Misc', year: 2026, loose: 100000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'glorb', name: 'Glorb', tag: 'Misc', year: 2026, loose: 30000, boxed: 0, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'deluxe-can-of-worms', name: 'Deluxe Can of Worms', tag: 'Misc', year: 2026, loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'boutique-bag-of-sand', name: 'Boutique Bag of Sand', tag: 'Misc', year: 2026, loose: 0, boxed: 2000000, gift: 0, looseImg: '', boxedImg: '', giftImg: '' },
-        { id: 'fancy-lightbulb', name: 'Fancy Lightbulb', tag: 'Misc', year: 2026, loose: 0, boxed: 0, gift: 2000000, looseImg: '', boxedImg: '', giftImg: '' }
+        { id: 'preserved-enlarged-ostrich-eye', name: 'Preserved Enlarged Ostrich Eye', tag: 'Misc', loose: 50000, boxed: 150000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'scoobis', name: 'Scoobis', tag: 'Misc', loose: 200000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'void-entity', name: 'Void Entity', tag: 'Misc', loose: 0, boxed: 100000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'egg', name: 'Egg', tag: 'Misc', loose: 70000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'purple-bag', name: 'Purple Bag', tag: 'Misc', year: 2026, loose: 250000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'glorb', name: 'Glorb', tag: 'Misc', year: 2026, loose: 80000, boxed: null, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'deluxe-can-of-worms', name: 'Deluxe Can of Worms', tag: 'Misc', year: 2026, loose: 2500000, boxed: 5000000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'boutique-bag-of-sand', name: 'Boutique Bag of Sand', tag: 'Misc', year: 2026, loose: 2500000, boxed: 5000000, gift: null, looseImg: '', boxedImg: '', giftImg: '' },
+        { id: 'fancy-lightbulb', name: 'Fancy Lightbulb', tag: 'Misc', year: 2026, loose: 2500000, boxed: 5000000, gift: null, looseImg: '', boxedImg: '', giftImg: '' }
       ];
 
       const ITEMS = RAW_ITEMS
@@ -618,60 +673,83 @@
 
       const byId = Object.fromEntries(ITEMS.map(item => [item.id, item]));
       const qty = { loose: {}, boxed: {}, gift: {} };
-      ITEMS.forEach(item => {
-        qty.loose[item.id] = 0;
-        qty.boxed[item.id] = 0;
-        qty.gift[item.id] = 0;
-      });
+      const selectedForm = {};
 
-      let mode = 'gift';
-      let filterMode = 'all'; // 'all' | 'loose' | 'boxed' | 'gift'
+      let globalMode = 'gift'; // 'gift' | 'boxed' | 'loose'
+      let filterMode = 'all';  // 'all' | 'loose' | 'boxed' | 'gift'
       let category = 'All';
       let query = '';
       let receiptOpen = false;
       let copyTimer = null;
       let activeItemId = ITEMS[0]?.id || null;
 
+      // null / undefined / 'n/a' -> unobtainable; number >= 0 -> obtainable (0 = no price yet)
+      const isObtainable = (item, f) => {
+        const v = item[f];
+        if (v === null || v === undefined) return false;
+        if (typeof v === 'string' && v.trim().toLowerCase() === 'n/a') return false;
+        return typeof v === 'number' && !Number.isNaN(v);
+      };
+      const priceOf = (item, f) => isObtainable(item, f) ? Number(item[f]) : 0;
+      const isLooseOnly = item => isObtainable(item, 'loose') && !isObtainable(item, 'boxed') && !isObtainable(item, 'gift');
+
+      const defaultFormFor = item => {
+        if (isLooseOnly(item)) return 'loose';
+        if (isObtainable(item, 'gift')) return 'gift';
+        if (isObtainable(item, 'boxed')) return 'boxed';
+        if (isObtainable(item, 'loose')) return 'loose';
+        return null;
+      };
+
+      const resolveSelectableForm = (item, desired) => {
+        if (isLooseOnly(item)) return 'loose';
+        if (desired && isObtainable(item, desired)) return desired;
+        return defaultFormFor(item);
+      };
+
+      ITEMS.forEach(item => {
+        qty.loose[item.id] = 0;
+        qty.boxed[item.id] = 0;
+        qty.gift[item.id] = 0;
+        selectedForm[item.id] = defaultFormFor(item);
+      });
+
       const $ = id => document.getElementById(id);
       const mainEl = $('main'), listEl = $('list'), barEl = $('bar'), previewEl = $('preview');
       const totalEl = $('total'), toggleBtn = $('toggle-receipt'), copyBtn = $('copy-btn');
-      const priceHdrEl = $('price-hdr');
-      const modeLooseBtn = $('mode-loose'), modeBoxedBtn = $('mode-boxed'), modeGiftBtn = $('mode-gift');
+      const modeGiftBtn = $('mode-gift'), modeBoxedBtn = $('mode-boxed'), modeLooseBtn = $('mode-loose');
       const filterAllBtn = $('filter-all'), filterLooseBtn = $('filter-loose'), filterBoxedBtn = $('filter-boxed'), filterGiftBtn = $('filter-gift');
       const searchEl = $('search'), clearSearchBtn = $('clear-search'), catTabsEl = $('cat-tabs');
 
-      const priceOf = (item, m = mode) => item[m] || 0;
       const matchesFilter = item => {
         if (filterMode === 'all') return true;
-        if (filterMode === 'gift') return (item.gift || 0) > 0;
-        if (filterMode === 'boxed') return (item.boxed || 0) > 0;
-        return (item.loose || 0) > 0 && !(item.boxed || 0) && !(item.gift || 0);
+        if (filterMode === 'loose') return isLooseOnly(item);
+        return isObtainable(item, filterMode);
       };
-      const imgOf = (item, m = mode) => {
-        const direct = item[`${m}Img`]?.trim();
+      const imgOf = (item, f) => {
+        const direct = item[`${f}Img`]?.trim();
         if (direct) return direct;
         const looseDirect = item.looseImg?.trim();
-        if (m !== 'loose' && looseDirect) return looseDirect;
-        return `images/${item.id}-${m}.png`;
+        if (f !== 'loose' && looseDirect) return looseDirect;
+        return `images/${item.id}-${f}.png`;
       };
-      const labelOf = (item, m = mode) => (m === 'gift' && item.giftName) ? item.giftName : item.name;
+      const labelOf = (item, f) => (f === 'gift' && item.giftName) ? item.giftName : item.name;
       const fmtKM = n => {
         n = Number(n) || 0;
-        if (!n) return '—';
+        if (n === 0) return '0';
         if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
         if (n >= 1e3) return (n / 1e3).toFixed(2).replace(/\.?0+$/, '') + 'K';
         return String(n);
       };
+      const fmtFormPrice = (item, f) => isObtainable(item, f) ? fmtKM(item[f]) : 'N/A';
 
       const matchesQuery = (item, q) => {
         if (!q) return true;
         const needle = q.toLowerCase();
-        if (/^\d{4}$/.test(needle)) {
-          return String(item.year || '') === needle;
-        }
+        if (/^\d{4}$/.test(needle)) return String(item.year || '') === needle;
         return (
-          item.name.toLowerCase().startsWith(needle) ||
-          (item.giftName && item.giftName.toLowerCase().startsWith(needle))
+          item.name.toLowerCase().includes(needle) ||
+          (item.giftName && item.giftName.toLowerCase().includes(needle))
         );
       };
 
@@ -699,32 +777,67 @@
         if (imgEl.parentElement) imgEl.parentElement.textContent = 'No Img';
       };
 
-      const paintThumb = id => {
-        const item = byId[id];
-        const box = $(`img-${id}`);
-        if (!box) return;
-        const src = imgOf(item);
-        const alt = `${labelOf(item)} (${mode})`;
-        box.innerHTML = `<img src="${src}" alt="${alt}" onerror="window.__lt2ImgErr(this,'${id}')">`;
-      };
-
       const paintRow = id => {
         const item = byId[id];
-        if (!$(`p-${id}`)) return;
-        const p = priceOf(item);
-        const q = qty[mode][id] || 0;
+        const row = listEl.querySelector(`.item-row[data-id="${id}"]`);
+        if (!item || !row) return;
+        const looseOnly = isLooseOnly(item);
+        const f = resolveSelectableForm(item, selectedForm[id]);
+        selectedForm[id] = f;
+        const obtainable = Boolean(f && isObtainable(item, f));
+        const p = obtainable ? priceOf(item, f) : 0;
+        const q = obtainable ? (qty[f][id] || 0) : 0;
         const sub = q * p;
-        paintThumb(id);
+        const display = labelOf(item, f || 'loose');
+
+        const box = $(`img-${id}`);
+        if (box) {
+          box.innerHTML = `<img src="${imgOf(item, f || 'loose')}" alt="${display} (${FORM_LABELS[f || 'loose']})" onerror="window.__lt2ImgErr(this,'${id}')">`;
+        }
         const nameEl = $(`n-${id}`);
-        if (nameEl) nameEl.textContent = labelOf(item);
-        const pEl = $(`p-${id}`);
-        pEl.textContent = fmtKM(p);
-        pEl.classList.toggle('na', !p);
+        if (nameEl) nameEl.textContent = display;
+
+        row.querySelectorAll('.form-pill').forEach(pill => {
+          const pf = pill.dataset.form;
+          const canTap = isObtainable(item, pf);
+          const isSel = canTap && pf === f;
+          const pq = canTap ? (qty[pf][id] || 0) : 0;
+          pill.disabled = !canTap;
+          pill.setAttribute('aria-disabled', String(!canTap));
+          pill.classList.toggle('active', isSel);
+          pill.setAttribute('aria-pressed', String(isSel));
+          const qBadge = pill.querySelector('.pill-qty');
+          if (qBadge) {
+            qBadge.textContent = pq ? `${pq}x` : '';
+            qBadge.classList.toggle('hidden', !pq);
+          }
+        });
+
+        const decBtn = row.querySelector('.qty-btn[data-act="-"]');
+        const incBtn = row.querySelector('.qty-btn[data-act="+"]');
         const inp = $(`q-${id}`);
-        if (document.activeElement !== inp) inp.value = String(q);
+        if (decBtn) decBtn.disabled = !obtainable;
+        if (incBtn) incBtn.disabled = !obtainable;
+        if (inp) {
+          inp.disabled = !obtainable;
+          if (document.activeElement !== inp) inp.value = String(q);
+        }
+
         const subEl = $(`s-${id}`);
-        subEl.textContent = sub ? fmtKM(sub) : '—';
-        subEl.classList.toggle('active', sub > 0);
+        if (subEl) {
+          if (!obtainable) {
+            subEl.textContent = 'N/A';
+            subEl.classList.remove('active');
+          } else if (q > 0) {
+            subEl.textContent = fmtKM(sub);
+            subEl.classList.add('active');
+          } else {
+            subEl.textContent = '—';
+            subEl.classList.remove('active');
+          }
+        }
+        const sfEl = $(`sf-${id}`);
+        if (sfEl) sfEl.textContent = looseOnly || !f ? '' : FORM_LABELS[f];
       };
 
       const buildReceipt = () => {
@@ -735,18 +848,23 @@
           ['boxed', '__Boxed:arrow_heading_up:__'],
           ['gift', '__Gift:arrow_heading_up:__']
         ];
-        for (const [m, label] of groups) {
-          const group = [];
+        for (const [f, label] of groups) {
+          const looseOnlyLines = [];
+          const labeledLines = [];
           for (const item of ITEMS) {
-            const q = qty[m][item.id] || 0;
+            if (!isObtainable(item, f)) continue;
+            const q = qty[f][item.id] || 0;
             if (!q) continue;
-            const p = priceOf(item, m);
+            const p = priceOf(item, f);
             const sub = q * p;
             total += sub;
-            const display = labelOf(item, m);
-            group.push(q === 1 ? `> 1x ${display} = ${fmtKM(sub)}` : `> ${q}x ${display} (@ ${fmtKM(p)}) = ${fmtKM(sub)}`);
+            const display = labelOf(item, f);
+            const line = q === 1 ? `> 1x ${display} = ${fmtKM(sub)}` : `> ${q}x ${display} (@ ${fmtKM(p)}) = ${fmtKM(sub)}`;
+            if (f === 'loose' && isLooseOnly(item)) looseOnlyLines.push(line);
+            else labeledLines.push(line);
           }
-          if (group.length) lines.push(...group, label);
+          if (looseOnlyLines.length) lines.push(...looseOnlyLines);
+          if (labeledLines.length) lines.push(...labeledLines, label);
         }
         if (!lines.length) return { text: '', total: 0 };
         lines.push(`**Total: ${fmtKM(total)}**`);
@@ -784,9 +902,25 @@
         category = tag;
         renderTabs();
         render();
-        if (focusTab) {
-          catTabsEl.querySelector(`.cat-tab[data-cat="${tag}"]`)?.focus();
-        }
+        if (focusTab) catTabsEl.querySelector(`.cat-tab[data-cat="${tag}"]`)?.focus();
+      };
+
+      const renderFormPills = item => {
+        const cur = resolveSelectableForm(item, selectedForm[item.id]);
+        selectedForm[item.id] = cur;
+        return DISPLAY_FORMS.map(f => {
+          const obtainable = isObtainable(item, f);
+          const active = obtainable && f === cur;
+          const q = obtainable ? (qty[f][item.id] || 0) : 0;
+          const priceText = fmtFormPrice(item, f);
+          return `
+            <button type="button" class="form-pill ${f}${active ? ' active' : ''}${obtainable ? '' : ' na'}" data-form="${f}" aria-pressed="${active}" aria-disabled="${!obtainable}" ${obtainable ? '' : 'disabled'}>
+              <span>${FORM_LABELS[f]}</span>
+              <span class="pill-price${obtainable ? '' : ' is-na'} mono">${priceText}</span>
+              <span class="pill-qty mono${q ? '' : ' hidden'}">${q ? `${q}x` : ''}</span>
+            </button>
+          `;
+        }).join('');
       };
 
       const render = () => {
@@ -799,9 +933,8 @@
           listEl.innerHTML = `<div class="empty-state">No items match${query ? ` "${query}"` : ''}.</div>`;
           return;
         }
-        if (!filtered.some(item => item.id === activeItemId)) {
-          activeItemId = filtered[0].id;
-        }
+        if (!filtered.some(item => item.id === activeItemId)) activeItemId = filtered[0].id;
+
         const seen = new Set();
         const html = [];
         for (const item of filtered) {
@@ -810,25 +943,39 @@
             const hdrTitle = TAG_LABELS[item.tag] || item.tag;
             html.push(`<div class="sec-hdr tag-${item.tag}${seen.size === 1 ? ' first' : ''}">${hdrTitle}</div>`);
           }
-          const p = priceOf(item);
-          const q = qty[mode][item.id] || 0;
+          const looseOnly = isLooseOnly(item);
+          const f = resolveSelectableForm(item, selectedForm[item.id]);
+          selectedForm[item.id] = f;
+          const obtainable = Boolean(f && isObtainable(item, f));
+          const p = obtainable ? priceOf(item, f) : 0;
+          const q = obtainable ? (qty[f][item.id] || 0) : 0;
           const sub = q * p;
-          const display = labelOf(item);
+          const display = labelOf(item, f || 'loose');
+          const subText = !obtainable ? 'N/A' : (q > 0 ? fmtKM(sub) : '—');
+
           html.push(`
-            <div class="grid-row item-row${item.id === activeItemId ? ' hovered' : ''}" data-id="${item.id}">
-              <div class="item-name">
+            <div class="item-row${item.id === activeItemId ? ' hovered' : ''}" data-id="${item.id}">
+              <div class="item-main">
                 <div id="img-${item.id}" class="thumb">
-                  <img src="${imgOf(item)}" alt="${display} (${mode})" onerror="window.__lt2ImgErr(this,'${item.id}')">
+                  <img src="${imgOf(item, f || 'loose')}" alt="${display} (${FORM_LABELS[f || 'loose']})" onerror="window.__lt2ImgErr(this,'${item.id}')">
                 </div>
-                <span id="n-${item.id}">${display}</span>
+                <div class="item-info">
+                  <div id="n-${item.id}" class="item-name">${display}</div>
+                  ${looseOnly
+                    ? `<div class="loose-price-note mono">${fmtFormPrice(item, 'loose')}</div>`
+                    : `<div class="form-selector" role="group" aria-label="${item.name} forms">${renderFormPills(item)}</div>`
+                  }
+                </div>
               </div>
-              <div id="p-${item.id}" class="r mono price${p ? '' : ' na'}">${fmtKM(p)}</div>
               <div class="qty-box">
-                <button type="button" class="qty-btn" data-act="-" aria-label="Decrease ${display}">−</button>
-                <input id="q-${item.id}" type="number" min="0" value="${q}" placeholder="0" class="qty-input mono" aria-label="${display} quantity">
-                <button type="button" class="qty-btn" data-act="+" aria-label="Increase ${display}">+</button>
+                <button type="button" class="qty-btn" data-act="-" aria-label="Decrease ${item.name}" ${obtainable ? '' : 'disabled'}>−</button>
+                <input id="q-${item.id}" type="number" min="0" value="${q}" placeholder="0" class="qty-input mono" aria-label="${item.name} quantity" ${obtainable ? '' : 'disabled'}>
+                <button type="button" class="qty-btn" data-act="+" aria-label="Increase ${item.name}" ${obtainable ? '' : 'disabled'}>+</button>
               </div>
-              <div id="s-${item.id}" class="r mono sub${sub ? ' active' : ''}">${sub ? fmtKM(sub) : '—'}</div>
+              <div class="sub-col">
+                <span id="s-${item.id}" class="mono sub${obtainable && q > 0 ? ' active' : ''}">${subText}</span>
+                <span id="sf-${item.id}" class="sub-form">${looseOnly || !f ? '' : FORM_LABELS[f]}</span>
+              </div>
             </div>
           `);
         }
@@ -838,7 +985,11 @@
       window.__lt2ImgErr = handleImgError;
 
       const setQty = (id, next) => {
-        qty[mode][id] = Math.max(0, parseInt(next, 10) || 0);
+        const item = byId[id];
+        if (!item) return;
+        const f = resolveSelectableForm(item, selectedForm[id]);
+        if (!f || !isObtainable(item, f)) return;
+        qty[f][id] = Math.max(0, parseInt(next, 10) || 0);
         paintRow(id);
         syncBar();
       };
@@ -852,18 +1003,35 @@
         const row = e.target.closest('.item-row');
         if (!row) return;
         const id = row.dataset.id;
+        const item = byId[id];
+        if (!item) return;
         setActiveRow(id);
+
+        const pill = e.target.closest('.form-pill');
+        if (pill) {
+          const pf = pill.dataset.form;
+          if (!isObtainable(item, pf)) return;
+          selectedForm[id] = pf;
+          paintRow(id);
+          return;
+        }
         const btn = e.target.closest('.qty-btn');
-        if (!btn) return;
-        setQty(id, (qty[mode][id] || 0) + (btn.dataset.act === '+' ? 1 : -1));
+        if (btn) {
+          const f = resolveSelectableForm(item, selectedForm[id]);
+          if (!f || !isObtainable(item, f)) return;
+          setQty(id, (qty[f][id] || 0) + (btn.dataset.act === '+' ? 1 : -1));
+        }
       });
 
       listEl.addEventListener('focusin', e => {
         const inp = e.target.closest('.qty-input');
         if (!inp) return;
         const id = inp.closest('.item-row').dataset.id;
+        const item = byId[id];
+        const f = item ? resolveSelectableForm(item, selectedForm[id]) : null;
+        if (!f || !isObtainable(item, f)) { inp.blur(); return; }
         setActiveRow(id);
-        inp.dataset.prev = String(qty[mode][id] || 0);
+        inp.dataset.prev = String(qty[f][id] || 0);
         inp.value = '';
       });
 
@@ -878,44 +1046,20 @@
         const inp = e.target.closest('.qty-input');
         if (!inp) return;
         const id = inp.closest('.item-row').dataset.id;
+        const item = byId[id];
+        const f = item ? resolveSelectableForm(item, selectedForm[id]) : null;
+        if (!f || !isObtainable(item, f)) return;
         const raw = inp.value.trim();
-        if (raw === '') {
-          const prev = parseInt(inp.dataset.prev || '0', 10) || 0;
-          qty[mode][id] = prev;
-          inp.value = String(prev);
-        } else {
-          const next = Math.max(0, parseInt(raw, 10) || 0);
-          qty[mode][id] = next;
-          inp.value = String(next);
-        }
+        const next = raw === '' ? (parseInt(inp.dataset.prev || '0', 10) || 0) : Math.max(0, parseInt(raw, 10) || 0);
+        qty[f][id] = next;
+        inp.value = String(next);
         paintRow(id);
         syncBar();
       });
 
       catTabsEl.addEventListener('click', e => {
         const tab = e.target.closest('.cat-tab');
-        if (!tab) return;
-        setCategory(tab.dataset.cat);
-      });
-
-      catTabsEl.addEventListener('keydown', e => {
-        const tab = e.target.closest('.cat-tab');
-        if (!tab) return;
-        const idx = TABS.indexOf(tab.dataset.cat);
-        if (idx === -1) return;
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          setCategory(TABS[(idx + 1) % TABS.length], true);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          setCategory(TABS[(idx - 1 + TABS.length) % TABS.length], true);
-        } else if (e.key === 'Home') {
-          e.preventDefault();
-          setCategory(TABS[0], true);
-        } else if (e.key === 'End') {
-          e.preventDefault();
-          setCategory(TABS[TABS.length - 1], true);
-        }
+        if (tab) setCategory(tab.dataset.cat);
       });
 
       searchEl.addEventListener('input', () => {
@@ -926,23 +1070,40 @@
       searchEl.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           e.preventDefault();
-          if (query) {
-            query = '';
-            searchEl.value = '';
-            render();
-          } else {
-            searchEl.blur();
-          }
+          if (query) { query = ''; searchEl.value = ''; render(); }
+          else searchEl.blur();
         }
       });
 
+      const syncModeUI = () => {
+        const map = [['gift', modeGiftBtn], ['boxed', modeBoxedBtn], ['loose', modeLooseBtn]];
+        for (const [k, btn] of map) {
+          const active = globalMode === k;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        }
+      };
+
+      const setGlobalMode = m => {
+        if (!FORMS.includes(m)) return;
+        globalMode = m;
+        ITEMS.forEach(item => {
+          if (isLooseOnly(item)) {
+            selectedForm[item.id] = 'loose';
+          } else if (isObtainable(item, m)) {
+            selectedForm[item.id] = m;
+          } else if (m === 'gift' && isObtainable(item, 'boxed')) {
+            selectedForm[item.id] = 'boxed';
+          } else {
+            selectedForm[item.id] = defaultFormFor(item);
+          }
+        });
+        syncModeUI();
+        render();
+      };
+
       const syncFilterUI = () => {
-        const map = [
-          ['all', filterAllBtn],
-          ['loose', filterLooseBtn],
-          ['boxed', filterBoxedBtn],
-          ['gift', filterGiftBtn]
-        ];
+        const map = [['all', filterAllBtn], ['loose', filterLooseBtn], ['boxed', filterBoxedBtn], ['gift', filterGiftBtn]];
         for (const [k, btn] of map) {
           const active = filterMode === k;
           btn.classList.toggle('active', active);
@@ -953,6 +1114,15 @@
       const setFilterMode = f => {
         if (filterMode === f) return;
         filterMode = f;
+        ITEMS.forEach(item => {
+          if (isLooseOnly(item)) {
+            selectedForm[item.id] = 'loose';
+          } else if (f !== 'all' && isObtainable(item, f)) {
+            selectedForm[item.id] = f;
+          } else {
+            selectedForm[item.id] = resolveSelectableForm(item, selectedForm[item.id]);
+          }
+        });
         syncFilterUI();
         render();
       };
@@ -967,31 +1137,9 @@
         render();
       };
 
-      const syncModeUI = () => {
-        modeLooseBtn.classList.toggle('active', mode === 'loose');
-        modeBoxedBtn.classList.toggle('active', mode === 'boxed');
-        modeGiftBtn.classList.toggle('active', mode === 'gift');
-        modeLooseBtn.setAttribute('aria-pressed', String(mode === 'loose'));
-        modeBoxedBtn.setAttribute('aria-pressed', String(mode === 'boxed'));
-        modeGiftBtn.setAttribute('aria-pressed', String(mode === 'gift'));
-
-        const labels = { loose: 'Loose Price', boxed: 'Boxed Price', gift: 'Gift Price' };
-        priceHdrEl.textContent = labels[mode];
-        priceHdrEl.className = `r price-hdr ${mode}`;
-      };
-
-      const setMode = m => {
-        if (mode === m) return;
-        mode = m;
-        syncModeUI();
-        render();
-      };
-
       const clearAll = () => {
         ITEMS.forEach(item => {
-          qty.loose[item.id] = 0;
-          qty.boxed[item.id] = 0;
-          qty.gift[item.id] = 0;
+          FORMS.forEach(f => { qty[f][item.id] = 0; });
         });
         render();
         syncBar();
@@ -1026,9 +1174,9 @@
         }, 1200);
       };
 
-      modeLooseBtn.onclick = () => setMode('loose');
-      modeBoxedBtn.onclick = () => setMode('boxed');
-      modeGiftBtn.onclick = () => setMode('gift');
+      modeGiftBtn.onclick = () => setGlobalMode('gift');
+      modeBoxedBtn.onclick = () => setGlobalMode('boxed');
+      modeLooseBtn.onclick = () => setGlobalMode('loose');
       filterAllBtn.onclick = () => setFilterMode('all');
       filterLooseBtn.onclick = () => setFilterMode('loose');
       filterBoxedBtn.onclick = () => setFilterMode('boxed');
@@ -1039,35 +1187,27 @@
       copyBtn.onclick = copyReceipt;
 
       document.addEventListener('keydown', e => {
-        if (e.key === '/' && document.activeElement !== searchEl) {
-          e.preventDefault();
-          searchEl.focus();
-          return;
-        }
-        if (e.altKey && !e.ctrlKey && !e.metaKey) {
-          if (e.key === '0') {
-            e.preventDefault();
-            setCategory('All');
-            return;
-          }
-          const num = parseInt(e.key, 10);
-          if (num >= 1 && num <= 9 && TABS[num]) {
-            e.preventDefault();
-            setCategory(TABS[num]);
-            return;
-          }
-        }
+        if (e.key === '/' && document.activeElement !== searchEl) { e.preventDefault(); searchEl.focus(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = e.target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
         const key = e.key.toLowerCase();
-        if (key === 'q') { e.preventDefault(); setMode('loose'); if (e.shiftKey) setFilterMode('loose'); }
-        else if (key === 'w') { e.preventDefault(); setMode('boxed'); if (e.shiftKey) setFilterMode('boxed'); }
-        else if (key === 'e') { e.preventDefault(); setMode('gift'); if (e.shiftKey) setFilterMode('gift'); }
-        else if (key === 'z') { e.preventDefault(); setFilterMode('all'); }
-        else if (key === 'a') { if (!activeItemId) return; e.preventDefault(); setQty(activeItemId, (qty[mode][activeItemId] || 0) - 1); }
-        else if (key === 'd') { if (!activeItemId) return; e.preventDefault(); setQty(activeItemId, (qty[mode][activeItemId] || 0) + 1); }
-        else if (key === 'r') { e.preventDefault(); clearAll(); }
+        if (key === 'q') { e.preventDefault(); setGlobalMode('gift'); }
+        else if (key === 'w') { e.preventDefault(); setGlobalMode('boxed'); }
+        else if (key === 'e') { e.preventDefault(); setGlobalMode('loose'); }
+        else if (key === 'a' && activeItemId) {
+          e.preventDefault();
+          const item = byId[activeItemId];
+          const f = item ? resolveSelectableForm(item, selectedForm[activeItemId]) : null;
+          if (!f || !isObtainable(item, f)) return;
+          setQty(activeItemId, (qty[f][activeItemId] || 0) - 1);
+        } else if (key === 'd' && activeItemId) {
+          e.preventDefault();
+          const item = byId[activeItemId];
+          const f = item ? resolveSelectableForm(item, selectedForm[activeItemId]) : null;
+          if (!f || !isObtainable(item, f)) return;
+          setQty(activeItemId, (qty[f][activeItemId] || 0) + 1);
+        } else if (key === 'r') { e.preventDefault(); clearAll(); }
         else if (key === 'f') { e.preventDefault(); copyReceipt(); }
         else if (key === 'c') { e.preventDefault(); setReceiptOpen(!receiptOpen); }
       });
