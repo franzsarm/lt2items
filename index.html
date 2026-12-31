@@ -792,7 +792,11 @@
 
         const box = $(`img-${id}`);
         if (box) {
-          box.innerHTML = `<img src="${imgOf(item, f || 'loose')}" alt="${display} (${FORM_LABELS[f || 'loose']})" onerror="window.__lt2ImgErr(this,'${id}')">`;
+          const nextSrc = imgOf(item, f || 'loose');
+          const curImg = box.querySelector('img');
+          if (!curImg || curImg.getAttribute('src') !== nextSrc) {
+            box.innerHTML = `<img src="${nextSrc}" alt="${display} (${FORM_LABELS[f || 'loose']})" loading="lazy" decoding="async" onerror="window.__lt2ImgErr(this,'${id}')">`;
+          }
         }
         const nameEl = $(`n-${id}`);
         if (nameEl) nameEl.textContent = display;
@@ -957,7 +961,7 @@
             <div class="item-row${item.id === activeItemId ? ' hovered' : ''}" data-id="${item.id}">
               <div class="item-main">
                 <div id="img-${item.id}" class="thumb">
-                  <img src="${imgOf(item, f || 'loose')}" alt="${display} (${FORM_LABELS[f || 'loose']})" onerror="window.__lt2ImgErr(this,'${item.id}')">
+                  <img src="${imgOf(item, f || 'loose')}" alt="${display} (${FORM_LABELS[f || 'loose']})" loading="lazy" decoding="async" onerror="window.__lt2ImgErr(this,'${item.id}')">
                 </div>
                 <div class="item-info">
                   <div id="n-${item.id}" class="item-name">${display}</div>
