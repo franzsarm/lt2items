@@ -844,9 +844,10 @@
         if (sfEl) sfEl.textContent = looseOnly || !f ? '' : FORM_LABELS[f];
       };
 
-      const buildReceipt = () => {
+        const buildReceipt = () => {
         const lines = [];
         let total = 0;
+        let itemCount = 0;
         const groups = [
           ['loose', '__Loose:arrow_heading_up:__'],
           ['boxed', '__Boxed:arrow_heading_up:__'],
@@ -862,6 +863,7 @@
             const p = priceOf(item, f);
             const sub = q * p;
             total += sub;
+            itemCount += 1;
             const display = labelOf(item, f);
             const line = q === 1 ? `> 1x ${display} = ${fmtKM(sub)}` : `> ${q}x ${display} (@ ${fmtKM(p)}) = ${fmtKM(sub)}`;
             if (f === 'loose' && isLooseOnly(item)) looseOnlyLines.push(line);
@@ -871,10 +873,10 @@
           if (labeledLines.length) lines.push(...labeledLines, label);
         }
         if (!lines.length) return { text: '', total: 0 };
-        lines.push(`**Total: ${fmtKM(total)}**`);
+        if (itemCount > 1) lines.push(`**Total: ${fmtKM(total)}**`);
         return { text: lines.join('\n'), total };
       };
-
+      
       const syncBar = () => {
         const { text, total } = buildReceipt();
         if (!text) {
