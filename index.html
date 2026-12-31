@@ -403,10 +403,10 @@
     <div class="filter-strip">
       <span class="filter-label">Filter</span>
       <div class="seg" role="group" aria-label="Availability filter">
-        <button id="filter-all" type="button" class="active" aria-pressed="true">All</button>
-        <button id="filter-loose" type="button" aria-pressed="false">Loose Only</button>
-        <button id="filter-boxed" type="button" aria-pressed="false">Boxed</button>
         <button id="filter-gift" type="button" aria-pressed="false">Gift</button>
+        <button id="filter-boxed" type="button" aria-pressed="false">Boxed</button>
+        <button id="filter-loose" type="button" aria-pressed="false">Loose Only</button>
+        <button id="filter-all" type="button" class="active" aria-pressed="true">All</button>
       </div>
     </div>
     <div class="toolbar">
@@ -676,7 +676,7 @@
       const selectedForm = {};
 
       let globalMode = 'gift'; // 'gift' | 'boxed' | 'loose'
-      let filterMode = 'all';  // 'all' | 'loose' | 'boxed' | 'gift'
+      let filterMode = 'all';  // 'gift' | 'boxed' | 'loose' | 'all'
       let category = 'All';
       let query = '';
       let receiptOpen = false;
@@ -718,7 +718,7 @@
       const mainEl = $('main'), listEl = $('list'), barEl = $('bar'), previewEl = $('preview');
       const totalEl = $('total'), toggleBtn = $('toggle-receipt'), copyBtn = $('copy-btn');
       const modeGiftBtn = $('mode-gift'), modeBoxedBtn = $('mode-boxed'), modeLooseBtn = $('mode-loose');
-      const filterAllBtn = $('filter-all'), filterLooseBtn = $('filter-loose'), filterBoxedBtn = $('filter-boxed'), filterGiftBtn = $('filter-gift');
+      const filterGiftBtn = $('filter-gift'), filterBoxedBtn = $('filter-boxed'), filterLooseBtn = $('filter-loose'), filterAllBtn = $('filter-all');
       const searchEl = $('search'), clearSearchBtn = $('clear-search'), catTabsEl = $('cat-tabs');
 
       const matchesFilter = item => {
@@ -1107,7 +1107,7 @@
       };
 
       const syncFilterUI = () => {
-        const map = [['all', filterAllBtn], ['loose', filterLooseBtn], ['boxed', filterBoxedBtn], ['gift', filterGiftBtn]];
+        const map = [['gift', filterGiftBtn], ['boxed', filterBoxedBtn], ['loose', filterLooseBtn], ['all', filterAllBtn]];
         for (const [k, btn] of map) {
           const active = filterMode === k;
           btn.classList.toggle('active', active);
@@ -1181,10 +1181,10 @@
       modeGiftBtn.onclick = () => setGlobalMode('gift');
       modeBoxedBtn.onclick = () => setGlobalMode('boxed');
       modeLooseBtn.onclick = () => setGlobalMode('loose');
-      filterAllBtn.onclick = () => setFilterMode('all');
-      filterLooseBtn.onclick = () => setFilterMode('loose');
-      filterBoxedBtn.onclick = () => setFilterMode('boxed');
       filterGiftBtn.onclick = () => setFilterMode('gift');
+      filterBoxedBtn.onclick = () => setFilterMode('boxed');
+      filterLooseBtn.onclick = () => setFilterMode('loose');
+      filterAllBtn.onclick = () => setFilterMode('all');
       $('clear-top').onclick = clearAll;
       $('clear-bot').onclick = clearAll;
       toggleBtn.onclick = () => setReceiptOpen(!receiptOpen);
@@ -1196,10 +1196,10 @@
         const tag = e.target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
         const key = e.key.toLowerCase();
-        if (key === '1') { e.preventDefault(); setFilterMode('all'); }
-        else if (key === '2') { e.preventDefault(); setFilterMode('loose'); }
-        else if (key === '3') { e.preventDefault(); setFilterMode('boxed'); }
-        else if (key === '4') { e.preventDefault(); setFilterMode('gift'); }
+        if (key === '1') { e.preventDefault(); setFilterMode('gift'); }
+        else if (key === '2') { e.preventDefault(); setFilterMode('boxed'); }
+        else if (key === '3') { e.preventDefault(); setFilterMode('loose'); }
+        else if (key === '4') { e.preventDefault(); setFilterMode('all'); }
         else if (key === 'q') { e.preventDefault(); setGlobalMode('gift'); }
         else if (key === 'w') { e.preventDefault(); setGlobalMode('boxed'); }
         else if (key === 'e') { e.preventDefault(); setGlobalMode('loose'); }
@@ -1226,13 +1226,12 @@
       render();
       syncBar();
     })();
-    
-    if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
