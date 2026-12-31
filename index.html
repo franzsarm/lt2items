@@ -1192,7 +1192,11 @@
         const tag = e.target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
         const key = e.key.toLowerCase();
-        if (key === 'q') { e.preventDefault(); setGlobalMode('gift'); }
+        if (key === '1') { e.preventDefault(); setFilterMode('all'); }
+        else if (key === '2') { e.preventDefault(); setFilterMode('loose'); }
+        else if (key === '3') { e.preventDefault(); setFilterMode('boxed'); }
+        else if (key === '4') { e.preventDefault(); setFilterMode('gift'); }
+        else if (key === 'q') { e.preventDefault(); setGlobalMode('gift'); }
         else if (key === 'w') { e.preventDefault(); setGlobalMode('boxed'); }
         else if (key === 'e') { e.preventDefault(); setGlobalMode('loose'); }
         else if (key === 'a' && activeItemId) {
