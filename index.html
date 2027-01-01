@@ -193,15 +193,15 @@
     .item-main {
       display: flex;
       align-items: flex-start;
-      gap: 0.625rem;
+      gap: 0.75rem;
       min-width: 0;
     }
     .thumb {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 3.25rem;
+      height: 3.25rem;
       flex: none;
-      margin-top: 0.1rem;
-      border-radius: 0.3rem;
+      margin-top: 0.05rem;
+      border-radius: 0.35rem;
       background:
         radial-gradient(circle at 50% 45%, var(--thumb-spot) 0%, var(--thumb-bg) 78%),
         repeating-conic-gradient(rgba(255,255,255,0.06) 0% 25%, rgba(0,0,0,0.16) 0% 50%) 0 0 / 0.5rem 0.5rem;
@@ -210,7 +210,7 @@
       overflow: hidden;
       display: grid;
       place-items: center;
-      font-size: 0.5rem;
+      font-size: 0.55rem;
       color: #e4e4e7;
       text-align: center;
       line-height: 1.1;
@@ -334,7 +334,7 @@
       white-space: pre-wrap;
       user-select: all;
     }
-    .bar-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .bar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .total-pill {
       padding: 0.5rem 0.625rem;
       font-size: 0.75rem;
@@ -354,8 +354,10 @@
       border: 1px solid var(--border);
       border-radius: 0.25rem;
     }
+    .btn-sec:hover { background: #262626; color: var(--text); }
     .btn-copy {
       flex: 1;
+      min-width: 4.5rem;
       padding: 0.625rem 1rem;
       font-size: 0.875rem;
       font-weight: 600;
@@ -374,6 +376,96 @@
       border-radius: 0.25rem;
     }
     .hidden { display: none !important; }
+
+    /* Screenshot Grid Modal — auto-scales to fit 1 screenshot */
+    .vlist-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #080808;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+    .vlist-close-float {
+      position: fixed;
+      top: 0.5rem;
+      right: 0.5rem;
+      z-index: 110;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(23, 23, 23, 0.9);
+      border: 1px solid #3f3f46;
+      border-radius: 0.3rem;
+    }
+    .vlist-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .vlist-card {
+      background: #111111;
+      border: 1px solid #262626;
+      border-radius: 0.5rem;
+      padding: 0.65rem;
+      transform-origin: center center;
+      width: fit-content;
+      max-width: none;
+    }
+    .vlist-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 4), 5.75rem);
+      gap: 0.35rem;
+    }
+    .vlist-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0.3rem 0.25rem;
+      background: #171717;
+      border: 1px solid #262626;
+      border-radius: 0.35rem;
+      gap: 0.25rem;
+    }
+    .vlist-thumb {
+      width: 3rem;
+      height: 3rem;
+      flex: none;
+      border-radius: 0.3rem;
+      background:
+        radial-gradient(circle at 50% 45%, var(--thumb-spot) 0%, var(--thumb-bg) 78%),
+        repeating-conic-gradient(rgba(255,255,255,0.06) 0% 25%, rgba(0,0,0,0.16) 0% 50%) 0 0 / 0.45rem 0.45rem;
+      border: 1px solid #52525b;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 0.5rem;
+      color: #e4e4e7;
+    }
+    .vlist-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    }
+    .vlist-name {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      width: 100%;
+    }
+
     @media (max-width: 560px) {
       .col-hdr, .item-row { grid-template-columns: minmax(0, 1fr) auto; }
       .col-hdr .hdr-sub, .sub-col { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
@@ -427,9 +519,20 @@
       <pre id="preview" class="preview mono hidden"></pre>
       <div class="bar-actions">
         <div class="total-pill mono">Total <strong id="total">0</strong></div>
+        <button id="open-vlist" type="button" class="btn-sec">List View</button>
         <button id="toggle-receipt" type="button" class="btn-sec" aria-expanded="false">Receipt</button>
         <button id="copy-btn" type="button" class="btn-copy">Copy</button>
         <button id="clear-bot" type="button" class="btn-clear">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Grid Modal -->
+  <div id="vlist-modal" class="vlist-backdrop hidden" role="dialog" aria-modal="true" aria-label="Screenshot Grid">
+    <button id="vlist-close" type="button" class="vlist-close-float">Close</button>
+    <div class="vlist-stage">
+      <div id="vlist-card" class="vlist-card">
+        <div id="vlist-grid" class="vlist-grid"></div>
       </div>
     </div>
   </div>
@@ -462,10 +565,6 @@
       };
       const TABS = ['All', ...TAG_ORDER];
 
-      // Pricing convention:
-      //   null or 'n/a' -> unobtainable (shows "N/A", disabled)
-      //   0             -> obtainable, no price set (shows "0")
-      //   number > 0    -> priced
       const RAW_ITEMS = [
         // Axes
         { id: 'fire-axe', name: 'Fire Axe', tag: 'Axes', loose: 30000, boxed: 45000, gift: 80000, giftName: 'Fiery Gift of Lumber', looseImg: 'image/fireaxe.webp', boxedImg: 'image/boxedfireaxe.webp', giftImg: 'image/giftfireaxe.webp' },
@@ -494,7 +593,7 @@
         { id: 'beesaxe', name: 'Beesaxe', tag: 'Axes', loose: 45000, boxed: null, gift: null, looseImg: 'image/beesaxe.webp', boxedImg: '', giftImg: '' },
         { id: 'bird-axe', name: 'Bird Axe', tag: 'Axes', loose: 45000, boxed: null, gift: null, looseImg: 'image/birdaxe.webp', boxedImg: '', giftImg: '' },
         { id: 'glorb-axe', name: 'Glorb Axe', tag: 'Axes', year: 2026, loose: 120000, boxed: null, gift: null, looseImg: 'image/glorbaxe.webp', boxedImg: '', giftImg: '' },
-        
+
         // Balls
         { id: 'ball-of-red', name: 'Red Ball', tag: 'Balls', loose: 0, boxed: 50000, gift: 85000, giftName: 'Happy Red Gift of Fun', looseImg: 'image/ballofred.webp', boxedImg: 'image/boxedballofred.webp', giftImg: 'image/giftballofred.webp' },
         { id: 'ball-of-blue', name: 'Blue Ball', tag: 'Balls', loose: 0, boxed: 50000, gift: 85000, giftName: 'Happy Blue Gift of Fun', looseImg: 'image/ballofblue.webp', boxedImg: 'image/boxedballofblue.webp', giftImg: 'image/giftballofblue.webp' },
@@ -675,15 +774,14 @@
       const qty = { loose: {}, boxed: {}, gift: {} };
       const selectedForm = {};
 
-      let globalMode = 'gift'; // 'gift' | 'boxed' | 'loose'
-      let filterMode = 'all';  // 'gift' | 'boxed' | 'loose' | 'all'
+      let globalMode = 'gift';
+      let filterMode = 'all';
       let category = 'All';
       let query = '';
       let receiptOpen = false;
       let copyTimer = null;
       let activeItemId = ITEMS[0]?.id || null;
 
-      // null / undefined / 'n/a' -> unobtainable; number >= 0 -> obtainable (0 = no price yet)
       const isObtainable = (item, f) => {
         const v = item[f];
         if (v === null || v === undefined) return false;
@@ -717,6 +815,8 @@
       const $ = id => document.getElementById(id);
       const mainEl = $('main'), listEl = $('list'), barEl = $('bar'), previewEl = $('preview');
       const totalEl = $('total'), toggleBtn = $('toggle-receipt'), copyBtn = $('copy-btn');
+      const openVlistBtn = $('open-vlist'), vlistModal = $('vlist-modal');
+      const vlistCard = $('vlist-card'), vlistGrid = $('vlist-grid'), vlistClose = $('vlist-close');
       const modeGiftBtn = $('mode-gift'), modeBoxedBtn = $('mode-boxed'), modeLooseBtn = $('mode-loose');
       const filterGiftBtn = $('filter-gift'), filterBoxedBtn = $('filter-boxed'), filterLooseBtn = $('filter-loose'), filterAllBtn = $('filter-all');
       const searchEl = $('search'), clearSearchBtn = $('clear-search'), catTabsEl = $('cat-tabs');
@@ -844,7 +944,7 @@
         if (sfEl) sfEl.textContent = looseOnly || !f ? '' : FORM_LABELS[f];
       };
 
-        const buildReceipt = () => {
+      const buildReceipt = () => {
         const lines = [];
         let total = 0;
         let itemCount = 0;
@@ -876,7 +976,66 @@
         if (itemCount > 1) lines.push(`**Total: ${fmtKM(total)}**`);
         return { text: lines.join('\n'), total };
       };
-      
+
+      const fitVisualListToScreen = () => {
+        if (vlistModal.classList.contains('hidden')) return;
+        vlistCard.style.transform = 'scale(1)';
+        const vw = window.innerWidth - 16;
+        const vh = window.innerHeight - 16;
+        const rect = vlistCard.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scale = Math.min(1, vw / rect.width, vh / rect.height);
+        vlistCard.style.transform = `scale(${scale.toFixed(4)})`;
+      };
+
+      const renderVisualList = () => {
+        const entries = [];
+        for (const f of DISPLAY_FORMS) {
+          for (const item of ITEMS) {
+            if (!isObtainable(item, f)) continue;
+            const q = qty[f][item.id] || 0;
+            if (!q) continue;
+            entries.push({ item, f });
+          }
+        }
+
+        const count = entries.length;
+        const cols = count <= 1 ? 1
+          : count <= 4 ? 2
+          : count <= 9 ? 3
+          : count <= 16 ? 4
+          : Math.min(8, Math.ceil(Math.sqrt(count * 1.4)));
+        vlistGrid.style.setProperty('--cols', String(cols));
+
+        vlistGrid.innerHTML = entries.map(({ item, f }) => {
+          const display = labelOf(item, f);
+          const src = imgOf(item, f);
+          return `
+            <div class="vlist-tile">
+              <div class="vlist-thumb">
+                <img src="${src}" alt="${display}" decoding="async" onerror="window.__lt2ImgErr(this,'${item.id}')">
+              </div>
+              <div class="vlist-name">${display}</div>
+            </div>
+          `;
+        }).join('');
+
+        requestAnimationFrame(fitVisualListToScreen);
+      };
+
+      const openVisualList = () => {
+        if (barEl.classList.contains('hidden')) return;
+        vlistModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderVisualList();
+      };
+
+      const closeVisualList = () => {
+        vlistModal.classList.add('hidden');
+        vlistCard.style.transform = '';
+        document.body.style.overflow = '';
+      };
+
       const syncBar = () => {
         const { text, total } = buildReceipt();
         if (!text) {
@@ -886,12 +1045,14 @@
           previewEl.classList.add('hidden');
           toggleBtn.textContent = 'Receipt';
           toggleBtn.setAttribute('aria-expanded', 'false');
+          closeVisualList();
           syncPad();
           return;
         }
         totalEl.textContent = fmtKM(total);
         previewEl.textContent = text;
         barEl.classList.remove('hidden');
+        if (!vlistModal.classList.contains('hidden')) renderVisualList();
         syncPad();
       };
 
@@ -1191,8 +1352,19 @@
       $('clear-bot').onclick = clearAll;
       toggleBtn.onclick = () => setReceiptOpen(!receiptOpen);
       copyBtn.onclick = copyReceipt;
+      openVlistBtn.onclick = openVisualList;
+      vlistClose.onclick = closeVisualList;
+      vlistModal.addEventListener('click', e => {
+        if (e.target === vlistModal) closeVisualList();
+      });
+      window.addEventListener('resize', fitVisualListToScreen);
 
       document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !vlistModal.classList.contains('hidden')) {
+          e.preventDefault();
+          closeVisualList();
+          return;
+        }
         if (e.key === '/' && document.activeElement !== searchEl) { e.preventDefault(); searchEl.focus(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = e.target?.tagName;
